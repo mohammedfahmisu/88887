@@ -1,0 +1,1 @@
+Open index.html, login with admin/admin123. Toggle language with EN/عربي button. Data in LocalStorage (acc_full_v1).

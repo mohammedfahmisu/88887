@@ -1,0 +1,25 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settings</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="settings"><div class="topbar"><div class="container"><div class="row"><div class="brand" data-i18n="settings">الإعدادات</div><button id="langbtn" class="langbtn">EN</button></div></div></div>
+<div class="container">
+  <div class="card"><h2 data-i18n="settings">الإعدادات</h2>
+    <div class="row">
+      <div class="col"><label>اسم النشاط</label><input id="biz" class="input" placeholder="My Company"></div>
+      <div class="col"><label>العملة</label><input id="currency" class="input" placeholder="SAR"></div>
+      <div class="col"><label>% VAT</label><input id="vatS" type="number" class="input" value="0"></div>
+    </div>
+    <div style="margin-top:8px"><button class="btn" onclick="saveSettings()">حفظ</button>
+      <button class="btn secondary" onclick="downloadBackup()">تنزيل نسخة احتياطية</button>
+      <input type="file" id="restoreFile" style="display:none" onchange="restoreBackup(event)">
+      <button class="btn secondary" onclick="by('restoreFile').click()">استعادة</button>
+    </div>
+  </div>
+</div>
+<script>
+function saveSettings(){ const s=load(); s.settings.biz=document.getElementById('biz').value||s.settings.biz; s.settings.currency=document.getElementById('currency').value||s.settings.currency; s.settings.vat=Number(document.getElementById('vatS').value||0); save(s); alert('Saved'); }
+function downloadBackup(){ const data=localStorage.getItem('acc_full_v1'); const blob=new Blob([data],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='backup.json'; a.click(); }
+function restoreBackup(e){ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ localStorage.setItem('acc_full_v1', r.result); alert('Restored'); location.reload(); }; r.readAsText(f); }
+</script>
+<script src="script.js"></script>
+</body></html>

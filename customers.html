@@ -1,0 +1,26 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customers</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="customers"><div class="topbar"><div class="container"><div class="row"><div class="brand" data-i18n="app">حسابات</div><button id="langbtn" class="langbtn">EN</button></div></div></div>
+<div class="container">
+  <div class="card"><h2 data-i18n="customers">العملاء</h2>
+    <form onsubmit="addCustomer(event)" class="row">
+      <input id="c_id" type="hidden">
+      <div class="col"><label data-i18n="name">الاسم</label><input id="c_name" class="input" required></div>
+      <div class="col"><label data-i18n="phone">الهاتف</label><input id="c_phone" class="input"></div>
+      <div class="col"><label data-i18n="email">البريد</label><input id="c_email" class="input" type="email"></div>
+      <div class="col"><label data-i18n="address">العنوان</label><input id="c_address" class="input"></div>
+      <div class="col"><label data-i18n="tax">الرقم الضريبي</label><input id="c_tax" class="input"></div>
+      <div class="col"><label data-i18n="note">ملاحظة</label><input id="c_note" class="input"></div>
+      <div class="col"><label>&nbsp;</label><button class="btn" data-i18n="save">حفظ</button></div>
+    </form>
+  </div>
+  <div class="card">
+    <div class="row"><div class="col"><input id="c_search" class="input search" placeholder="بحث..."></div></div>
+    <table class="table"><thead><tr>
+      <th>#</th><th data-i18n="name">الاسم</th><th data-i18n="phone">الهاتف</th><th data-i18n="email">البريد</th><th data-i18n="balance">الرصيد</th><th data-i18n="actions">إجراء</th>
+    </tr></thead><tbody id="customersBody"></tbody></table>
+  </div>
+</div>
+<script src="script.js"></script>
+</body></html>

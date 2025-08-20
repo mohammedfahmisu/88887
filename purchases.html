@@ -1,0 +1,20 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Purchases</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="purchases"><div class="topbar"><div class="container"><div class="row"><div class="brand" data-i18n="app">حسابات</div><button id="langbtn" class="langbtn">EN</button></div></div></div>
+<div class="container">
+  <div class="card"><h2 data-i18n="purchases">فواتير الشراء</h2>
+    <div class="row">
+      <div class="col"><label data-i18n="date">التاريخ</label><input id="date" type="date" class="input" value="2025-08-20"></div>
+      <div class="col"><label data-i18n="supplier">المورد</label><select id="purchase_supplier" class="input"></select></div>
+      <div class="col"><label data-i18n="discount">خصم %</label><input id="discount" class="input" type="number" value="0"></div>
+      <div class="col"><label data-i18n="vat">ضريبة %</label><input id="vat" class="input" type="number" value="0"></div>
+      <div class="col"><label data-i18n="paid">مدفوع</label><input id="paid" class="input" type="number" value="0"></div>
+    </div>
+    <div class="card" id="items"></div>
+    <button class="btn" onclick="addItemRow('items')" data-i18n="addRow">+ بند</button>
+    <button class="btn" onclick="submitInvoice('purchases')" data-i18n="saveInvoice">حفظ الفاتورة</button>
+  </div>
+</div>
+<script src="script.js"></script>
+</body></html>
